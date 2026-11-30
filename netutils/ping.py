@@ -2,9 +2,16 @@
 
 import socket
 
+from netutils.utils import _jinja2_excluded
 
+
+@_jinja2_excluded(
+    reason="Opens TCP connections from the rendering host, letting a template author probe networks it can reach."
+)
 def tcp_ping(ip: str, port: int, timeout: int = 1) -> bool:  # pylint: disable=invalid-name
     """Verifies whether a TCP port is open on a given IP address.
+
+    This function is intentionally not exposed as a Jinja2 filter.
 
     Args:
         ip: An IP address in string format that is able to be converted by `ipaddress` library.

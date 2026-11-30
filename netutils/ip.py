@@ -2,11 +2,51 @@
 
 import ipaddress
 import typing as t
-from operator import attrgetter, methodcaller
 
 from netutils.constants import IPV4_MASKS, IPV6_MASKS
 
 IPAddress = t.Union[ipaddress.IPv4Address, ipaddress.IPv6Address]
+
+_IPADDRESS_TYPES = (
+    ipaddress.IPv4Address,
+    ipaddress.IPv6Address,
+    ipaddress.IPv4Interface,
+    ipaddress.IPv6Interface,
+    ipaddress.IPv4Network,
+    ipaddress.IPv6Network,
+)
+_ALLOWED_DUNDER_ATTRS = frozenset({"__int__", "__str__"})
+
+
+def _get_ipaddress_attr(ip_object: t.Any, attr: t.Any) -> t.Any:
+    """Resolve a dotted attribute path on an `ipaddress` object without leaving the `ipaddress` types.
+
+    The `ipaddress_*` functions are exposed as Jinja2 filters, and this lookup happens in plain
+    Python where a sandboxed environment cannot check it. Every object traversed must be an `ipaddress` address,
+    interface or network, and private or dunder names are rejected except `__int__` and `__str__`.
+
+    Args:
+        ip_object: The `ipaddress` object to start from.
+        attr: An attribute in string dotted format.
+
+    Returns:
+        The resolved attribute.
+
+    Raises:
+        ValueError: If `attr` is not a string or resolves outside of the allowed attributes.
+    """
+    if not isinstance(attr, str) or not attr:
+        raise ValueError(f"The attribute must be a non-empty string, got `{attr!r}`.")
+    value = ip_object
+    for segment in attr.split("."):
+        if not isinstance(value, _IPADDRESS_TYPES):
+            raise ValueError(
+                f"The attribute `{attr}` must only traverse ipaddress address, interface or network objects."
+            )
+        if not segment or (segment.startswith("_") and segment not in _ALLOWED_DUNDER_ATTRS):
+            raise ValueError(f"The attribute `{attr}` is not allowed.")
+        value = getattr(value, segment)
+    return value
 
 
 def ipaddress_address(ip: str, attr: str) -> t.Any:
@@ -14,10 +54,15 @@ def ipaddress_address(ip: str, attr: str) -> t.Any:
 
     Args:
         ip: IP Address str compliant with ipaddress.ip_address inputs.
-        attr: An attribute in string dotted format.
+        attr: An attribute in string dotted format. Every object in the path must be an `ipaddress`
+            address, interface or network, and names starting with `_` are not allowed except
+            `__int__` and `__str__`.
 
     Returns:
         Returns the value provided by the ipaddress.ip_address attribute provided.
+
+    Raises:
+        ValueError: If `attr` is not an allowed attribute.
 
     Examples:
         >>> from netutils.ip import ipaddress_address
@@ -29,8 +74,7 @@ def ipaddress_address(ip: str, attr: str) -> t.Any:
         False
         >>>
     """
-    retriever = attrgetter(attr)
-    retrieved_method = retriever(ipaddress.ip_address(ip))
+    retrieved_method = _get_ipaddress_attr(ipaddress.ip_address(ip), attr)
     if callable(retrieved_method):
         return retrieved_method()
     return retrieved_method
@@ -41,10 +85,15 @@ def ipaddress_interface(ip: str, attr: str) -> t.Any:
 
     Args:
         ip: IP interface str compliant with ipaddress.ip_interface inputs.
-        attr: An attribute in string dotted format.
+        attr: An attribute in string dotted format. Every object in the path must be an `ipaddress`
+            address, interface or network, and names starting with `_` are not allowed except
+            `__int__` and `__str__`.
 
     Returns:
         Returns the value provided by the ipaddress.ip_interface attribute provided.
+
+    Raises:
+        ValueError: If `attr` is not an allowed attribute.
 
     Examples:
         >>> from netutils.ip import ipaddress_interface
@@ -53,8 +102,7 @@ def ipaddress_interface(ip: str, attr: str) -> t.Any:
         >>> ipaddress_interface('10.1.1.1/24', '__int__')
         167837953
     """
-    retriever = attrgetter(attr)
-    retrieved_method = retriever(ipaddress.ip_interface(ip))
+    retrieved_method = _get_ipaddress_attr(ipaddress.ip_interface(ip), attr)
     if callable(retrieved_method):
         return retrieved_method()
     return retrieved_method
@@ -65,11 +113,16 @@ def ipaddress_network(ip: str, attr: str, **kwargs: t.Any) -> t.Any:
 
     Args:
         ip: IP network str compliant with ipaddress.ip_network inputs.
-        attr: An attribute in string dotted format.
+        attr: An attribute in string dotted format. Every object in the path must be an `ipaddress`
+            address, interface or network, and names starting with `_` are not allowed except
+            `__int__` and `__str__`.
         kwargs: Keyword arguments to pass along to the given method of ipaddress.ip_network.
 
     Returns:
         Returns the value provided by the ipaddress.ip_network attribute provided.
+
+    Raises:
+        ValueError: If `attr` is not an allowed attribute.
 
     Examples:
         >>> from netutils.ip import ipaddress_network
@@ -80,12 +133,15 @@ def ipaddress_network(ip: str, attr: str, **kwargs: t.Any) -> t.Any:
         >>> list(ipaddress_network('192.168.1.0/28', 'subnets', new_prefix=30))
         [IPv4Network('192.168.1.0/30'), IPv4Network('192.168.1.4/30'), IPv4Network('192.168.1.8/30'), IPv4Network('192.168.1.12/30')]
     """
-    retriever: t.Callable[[t.Union[ipaddress.IPv4Network, ipaddress.IPv6Network]], t.Any]
     if kwargs:
-        retriever = methodcaller(attr, **kwargs)
+        if not isinstance(attr, str) or "." in attr:
+            raise ValueError(f"The attribute `{attr}` must be a single method name when keyword arguments are given.")
+        method = _get_ipaddress_attr(ipaddress.ip_network(ip), attr)
+        if not callable(method):
+            raise ValueError(f"The attribute `{attr}` is not a method and cannot take keyword arguments.")
+        retrieved_method = method(**kwargs)
     else:
-        retriever = attrgetter(attr)
-    retrieved_method = retriever(ipaddress.ip_network(ip))
+        retrieved_method = _get_ipaddress_attr(ipaddress.ip_network(ip), attr)
     if callable(retrieved_method):
         return retrieved_method()
     return retrieved_method

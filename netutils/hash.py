@@ -9,7 +9,7 @@ def hash_data(data: bytes, algorithm: str) -> t.Any:
 
     Args:
         data (bytes): Data to hash.
-        algorithm (str): Hashing algorithm to use.
+        algorithm (str): Hashing algorithm to use, one of `hashlib.algorithms_guaranteed`.
 
     Returns:
         bytes: Hashed data.
@@ -36,5 +36,9 @@ def hash_data(data: bytes, algorithm: str) -> t.Any:
     if not isinstance(data, bytes):
         data = str(data).encode()
     algorithm = algorithm.lower()
+    if algorithm not in hashlib.algorithms_guaranteed:
+        raise AttributeError(
+            f"Invalid hashing algorithm `{algorithm}`, must be one of {sorted(hashlib.algorithms_guaranteed)}."
+        )
     hasher = getattr(hashlib, algorithm)
     return hasher(data).hexdigest()
