@@ -75,7 +75,6 @@ _JINJA2_FUNCTION_MAPPINGS = {
     "encrypt_cisco_type9": "password.encrypt_cisco_type9",
     "encrypt_juniper_type9": "password.encrypt_juniper_type9",
     "get_hash_salt": "password.get_hash_salt",
-    "tcp_ping": "ping.tcp_ping",
     "regex_findall": "regex.regex_findall",
     "regex_match": "regex.regex_match",
     "regex_search": "regex.regex_search",
@@ -101,6 +100,27 @@ _JINJA2_FUNCTION_MAPPINGS = {
     "get_nist_vendor_platform_urls": "nist.get_nist_vendor_platform_urls",
     "get_running_config_command": "running_config.get_running_config_command",
 }
+
+
+def _jinja2_excluded(reason: str) -> t.Callable[[t.Callable[..., t.Any]], t.Callable[..., t.Any]]:
+    """Mark a public function as one that must never be exposed as a Jinja2 filter.
+
+    Jinja2 filters run on the host that renders the template, often with templates written by users who
+    are less trusted than the application. The tests fail if a marked function is added to
+    `_JINJA2_FUNCTION_MAPPINGS`. The function is returned unchanged, apart from the recorded reason.
+
+    Args:
+        reason: Why the function must not be a Jinja2 filter.
+
+    Returns:
+        A decorator that records `reason` on the function.
+    """
+
+    def decorator(func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+        setattr(func, "_jinja2_excluded_reason", reason)
+        return func
+
+    return decorator
 
 
 def jinja2_convenience_function() -> t.Dict[str, t.Callable[..., t.Any]]:

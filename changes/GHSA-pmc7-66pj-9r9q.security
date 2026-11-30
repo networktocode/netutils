@@ -1,0 +1,1 @@
+Fixed a Jinja2 sandbox escape in the `ipaddress_address`, `ipaddress_interface` and `ipaddress_network` filters that allowed a template author to execute arbitrary code.

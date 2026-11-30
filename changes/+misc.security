@@ -1,0 +1,2 @@
+Restricted the `hash_data` filter to the algorithms in `hashlib.algorithms_guaranteed`.
+Removed `tcp_ping` from the Jinja2 filters returned by `jinja2_convenience_function` because it let a template author open TCP connections from the rendering host.

@@ -725,6 +725,99 @@ def test_ipaddress_network_with_kwargs(data):
     assert str(list(ip.ipaddress_network(**data["sent"]))) == data["received"]
 
 
+IPADDRESS_FUNCTIONS = [
+    pytest.param(ip.ipaddress_address, "10.1.1.1", id="ipaddress_address"),
+    pytest.param(ip.ipaddress_interface, "10.1.1.1/24", id="ipaddress_interface"),
+    pytest.param(ip.ipaddress_network, "10.1.1.0/24", id="ipaddress_network"),
+]
+
+IPADDRESS_UNSAFE_ATTRS = [
+    "__class__",
+    "__class__.__base__.__base__.__subclasses__",
+    "__init__.__globals__",
+    "__reduce_ex__",
+    "__dict__",
+    "_version",
+    "is_private.__class__",
+    "exploded.upper",
+    "version.bit_length",
+    "",
+    ".",
+    "is_private.",
+]
+
+
+@pytest.mark.parametrize("func,ip_value", IPADDRESS_FUNCTIONS)
+@pytest.mark.parametrize("attr", IPADDRESS_UNSAFE_ATTRS)
+def test_ipaddress_functions_reject_unsafe_attr(func, ip_value, attr):
+    with pytest.raises(ValueError):
+        func(ip_value, attr)
+
+
+@pytest.mark.parametrize("func,ip_value", IPADDRESS_FUNCTIONS)
+@pytest.mark.parametrize("attr", [None, 1, ["version"]])
+def test_ipaddress_functions_reject_non_string_attr(func, ip_value, attr):
+    with pytest.raises(ValueError):
+        func(ip_value, attr)
+
+
+@pytest.mark.parametrize(
+    "func,ip_value,attr",
+    [
+        pytest.param(ip.ipaddress_address, "10.1.1.1", "packed.hex", id="address-packed-bytes"),
+        pytest.param(ip.ipaddress_interface, "10.1.1.1/24", "ip._ip", id="interface-ip-private"),
+        pytest.param(ip.ipaddress_interface, "10.1.1.1/24", "network._prefixlen", id="interface-network-private"),
+        pytest.param(ip.ipaddress_network, "10.1.1.0/24", "network_address._ip", id="network-address-private"),
+        pytest.param(ip.ipaddress_network, "10.1.1.0/24", "netmask.__class__", id="network-netmask-dunder"),
+    ],
+)
+def test_ipaddress_functions_reject_unsafe_nested_attr(func, ip_value, attr):
+    with pytest.raises(ValueError):
+        func(ip_value, attr)
+
+
+@pytest.mark.parametrize(
+    "attr",
+    ["__class__", "__init_subclass__", "_ip", "network_address.__str__", "subnets.__call__", ""],
+)
+def test_ipaddress_network_with_kwargs_rejects_unsafe_attr(attr):
+    with pytest.raises(ValueError):
+        ip.ipaddress_network("10.1.1.0/24", attr, new_prefix=30)
+
+
+def test_ipaddress_network_with_kwargs_rejects_non_callable_attr():
+    with pytest.raises(ValueError):
+        ip.ipaddress_network("10.1.1.0/24", "version", new_prefix=30)
+
+
+@pytest.mark.parametrize(
+    "func,ip_value,attr,expected",
+    [
+        pytest.param(ip.ipaddress_address, "10.1.1.1", "__str__", "10.1.1.1", id="address-str"),
+        pytest.param(ip.ipaddress_address, "10.1.1.1", "exploded", "10.1.1.1", id="address-exploded"),
+        pytest.param(ip.ipaddress_interface, "10.1.1.1/24", "ip.__int__", 167837953, id="interface-ip-int"),
+        pytest.param(ip.ipaddress_interface, "10.1.1.1/24", "network.prefixlen", 24, id="interface-network-prefixlen"),
+        pytest.param(
+            ip.ipaddress_interface,
+            "10.1.1.1/24",
+            "network.network_address.is_private",
+            True,
+            id="interface-network-address-private",
+        ),
+        pytest.param(ip.ipaddress_network, "10.1.1.0/24", "num_addresses", 256, id="network-num-addresses"),
+        pytest.param(
+            ip.ipaddress_network,
+            "10.1.1.0/24",
+            "broadcast_address.__str__",
+            "10.1.1.255",
+            id="network-broadcast-str",
+        ),
+    ],
+)
+def test_ipaddress_functions_allow_public_attr(func, ip_value, attr, expected):
+    assert func(ip_value, attr) == expected
+
+
 @pytest.mark.parametrize("data", IS_CLASSFUL)
 def test_is_classful(data):
     assert ip.is_classful(**data["sent"]) == data["received"]

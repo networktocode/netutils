@@ -68,3 +68,10 @@ def test_hash_data_invalid_algorithm():
     data = "Network To Code"
     with pytest.raises(AttributeError):
         hash_data(data, "invalid")
+
+
+@pytest.mark.parametrize("algorithm", ["__builtins__", "__loader__", "_hashlib", "new", "file_digest", "pbkdf2_hmac"])
+def test_hash_data_rejects_non_algorithm_attribute(algorithm):
+    """Only hash algorithms are resolved, never other attributes of the `hashlib` module."""
+    with pytest.raises(AttributeError):
+        hash_data("Network To Code", algorithm)
