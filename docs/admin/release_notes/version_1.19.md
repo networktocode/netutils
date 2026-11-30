@@ -12,7 +12,7 @@ This document describes all new features and changes in the release. The format 
 
 ### Security
 
-- [#GHSA-pmc7-66pj-9r9q](https://github.com/networktocode/netutils/issues/GHSA-pmc7-66pj-9r9q) - Fixed a Jinja2 sandbox escape in the `ipaddress_address`, `ipaddress_interface` and `ipaddress_network` filters that allowed a template author to execute arbitrary code.
+- [GHSA-pmc7-66pj-9r9q](https://github.com/networktocode/netutils/security/advisories/GHSA-pmc7-66pj-9r9q) - Fixed a Jinja2 sandbox escape in the `ipaddress_address`, `ipaddress_interface` and `ipaddress_network` filters that allowed a template author to execute arbitrary code.
 - Restricted the `hash_data` filter to the algorithms in `hashlib.algorithms_guaranteed`.
 - Removed `tcp_ping` from the Jinja2 filters returned by `jinja2_convenience_function` because it let a template author open TCP connections from the rendering host.
 
