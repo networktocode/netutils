@@ -9,7 +9,10 @@ readme = "README.md"
 homepage = "https://netutils.readthedocs.io/en/latest/"
 repository = "https://github.com/networktocode/netutils"
 documentation = "https://netutils.readthedocs.io/en/latest/"
+<<<<<<< HEAD
 >>>>>>> 20a715a (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+>>>>>>> 5953acd (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 license = "Apache-2.0"
 homepage = "https://netutils.readthedocs.io"
 repository = "https://github.com/networktocode/netutils"
@@ -27,6 +30,7 @@ classifiers = [
 ]
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 include = [
     "LICENSE",
     "README.md",
@@ -35,6 +39,8 @@ include = [
 
 =======
 >>>>>>> 20a715a (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+>>>>>>> 5953acd (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 packages = [
     { include = "netutils" },
 ]

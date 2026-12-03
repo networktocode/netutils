@@ -18,7 +18,10 @@ Choose your own adventure:
 =======
 - Patch release from `develop`? Jump [here](#all-release-branches-branch-off-of-develop).
 - Minor release? Continue with [Minor Version Bumps](#minor-version-bumps) and then [All `release` branches branch off of `develop`](#all-release-branches-branch-off-of-develop).
+<<<<<<< HEAD
 >>>>>>> 20a715a (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+>>>>>>> 5953acd (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 ## Minor Version Bumps
 
