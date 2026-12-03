@@ -3,21 +3,11 @@ name = "netutils"
 version = "1.19.2a0"
 description = "Common helper functions useful in network automation."
 authors = ["Network to Code, LLC <opensource@networktocode.com>"]
-<<<<<<< HEAD
-=======
 readme = "README.md"
-homepage = "https://netutils.readthedocs.io/en/latest/"
-repository = "https://github.com/networktocode/netutils"
-documentation = "https://netutils.readthedocs.io/en/latest/"
-<<<<<<< HEAD
->>>>>>> 20a715a (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
->>>>>>> 5953acd (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-license = "Apache-2.0"
 homepage = "https://netutils.readthedocs.io"
 repository = "https://github.com/networktocode/netutils"
 documentation = "https://netutils.readthedocs.io"
-readme = "README.md"
+license = "Apache-2.0"
 keywords = ["netutils", "network utils", "network utilities", "net-utils"]
 classifiers = [
     "Intended Audience :: Developers",
@@ -29,18 +19,12 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 include = [
     "LICENSE",
     "README.md",
     "netutils/protocols.json"
 ]
 
-=======
->>>>>>> 20a715a (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
->>>>>>> 5953acd (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 packages = [
     { include = "netutils" },
 ]

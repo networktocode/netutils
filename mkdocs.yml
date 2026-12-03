@@ -148,7 +148,6 @@ nav:
   - Developer Guide:
       - Extending the Library: "dev/extending.md"
       - Contributing to the Library: "dev/contributing.md"
-      - Code Reference: "dev/code_reference.md"
       - Development Environment: "dev/dev_environment.md"
       - Release Checklist: "dev/release_checklist.md"
       - Config Parser Development: "dev/dev_config.md"
