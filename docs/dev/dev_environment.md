@@ -30,8 +30,8 @@ This project is managed by [Python Poetry](https://python-poetry.org/) and has a
 Once you have Poetry and Docker installed you can run the following commands (in the root of the repository) to install all other development dependencies in an isolated Python virtual environment:
 
 ```shell
-poetry shell
 poetry install
+eval $(poetry env activate)
 invoke build
 invoke start
 ```
@@ -52,7 +52,7 @@ The `pyproject.toml` file outlines all of the relevant dependencies for the proj
 - `tool.poetry.dependencies` - the main list of dependencies.
 - `tool.poetry.group.dev.dependencies` - development dependencies, to facilitate linting, testing, and documentation building.
 
-The `poetry shell` command is used to create and enable a virtual environment managed by Poetry, so all commands ran going forward are executed within the virtual environment. This is similar to running the `source venv/bin/activate` command with virtualenvs. To install project dependencies in the virtual environment, you should run `poetry install` - this will install **both** project and development dependencies.
+The `poetry install` command creates a virtual environment managed by Poetry and installs **both** project and development dependencies in it. The `eval $(poetry env activate)` command then enables that virtual environment, so all commands ran going forward are executed within it. This is similar to running the `source venv/bin/activate` command with virtualenvs. (`poetry shell` is not part of Poetry 2.0 and later.)
 
 For more details about Poetry and its commands please check out its [online documentation](https://python-poetry.org/docs/).
 

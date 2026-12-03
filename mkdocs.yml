@@ -1,7 +1,6 @@
 ---
 dev_addr: "127.0.0.1:8001"
-edit_uri: "edit/main/netutils/docs"
-site_dir: "netutils/static/netutils/docs"
+edit_uri: "edit/develop/docs"
 site_name: "Netutils Documentation"
 site_url: "https://netutils.readthedocs.io/en/latest/"
 repo_url: "https://github.com/networktocode/netutils"
@@ -107,7 +106,7 @@ plugins:
         python:
           paths: ["."]
           options:
-            heading_level: 1
+            heading_level: 2
             show_root_heading: true
             show_root_members_full_path: true
             show_source: false
@@ -135,6 +134,7 @@ nav:
   - Developer Guide:
       - Extending the Library: "dev/extending.md"
       - Contributing to the Library: "dev/contributing.md"
+      - Code Reference: "dev/code_reference.md"
       - Development Environment: "dev/dev_environment.md"
       - Release Checklist: "dev/release_checklist.md"
       - Architecture Design Records: "dev/arch_decision.md"

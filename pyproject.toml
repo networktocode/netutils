@@ -4,24 +4,18 @@ version = "0.1.0a0"
 description = "Common helper functions useful in network automation."
 authors = ["Network to Code, LLC <opensource@networktocode.com>"]
 readme = "README.md"
-homepage = "https://netutils.readthedocs.io/"
+homepage = "https://netutils.readthedocs.io/en/latest/"
 repository = "https://github.com/networktocode/netutils"
-documentation = "https://netutils.readthedocs.io/"
+documentation = "https://netutils.readthedocs.io/en/latest/"
 license = "Apache-2.0"
 classifiers = [
     "Intended Audience :: Developers",
     "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-]
-
-include = [
-    # Poetry by default will exclude files that are in .gitignore
-    { path = "netutils/static/netutils/docs/**/*", format = ["sdist", "wheel"] }
 ]
 
 packages = [
@@ -77,7 +71,7 @@ netutils = 'netutils.cli:main'
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [

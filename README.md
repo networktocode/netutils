@@ -26,9 +26,9 @@ To avoid extra work and temporary links, make sure that publishing docs (or merg
 
 ## Documentation
 
-Full documentation for this library can be found over on the [Netutils Docs](https://netutils.readthedocs.io/) website:
+Full documentation for this library can be found over on the [Netutils Docs](https://netutils.readthedocs.io/en/latest/) website:
 
-- [User Guide](https://netutils.readthedocs.io/en/latest/user/app_overview/) - Overview, Using the Library, Getting Started.
+- [User Guide](https://netutils.readthedocs.io/en/latest/user/lib_overview/) - Overview, Using the Library, Getting Started.
 - [Administrator Guide](https://netutils.readthedocs.io/en/latest/admin/install/) - How to Install, Configure, Upgrade, or Uninstall the Library.
 - [Developer Guide](https://netutils.readthedocs.io/en/latest/dev/contributing/) - Extending the Library, Code Reference, Contribution Guide.
 - [Release Notes / Changelog](https://netutils.readthedocs.io/en/latest/admin/release_notes/).
@@ -38,7 +38,7 @@ Full documentation for this library can be found over on the [Netutils Docs](htt
 
 You can find all the Markdown source for the App documentation under the [`docs`](https://github.com/networktocode/netutils/tree/develop/docs) folder in this repository. For simple edits, a Markdown capable editor is sufficient: clone the repository and edit away.
 
-If you need to view the fully-generated documentation site, you can build it with [MkDocs](https://www.mkdocs.org/). A container hosting the documentation can be started using the `invoke` commands (details in the [Development Environment Guide](https://netutils/dev/dev_environment/#docker-development-environment)) on [http://localhost:8001](http://localhost:8001). Using this container, as your changes to the documentation are saved, they will be automatically rebuilt and any pages currently being viewed will be reloaded in your browser.
+If you need to view the fully-generated documentation site, you can build it with [MkDocs](https://www.mkdocs.org/). A container hosting the documentation can be started using the `invoke` commands (details in the [Development Environment Guide](https://netutils.readthedocs.io/en/latest/dev/dev_environment/#docker-development-environment)) on [http://localhost:8001](http://localhost:8001). Using this container, as your changes to the documentation are saved, they will be automatically rebuilt and any pages currently being viewed will be reloaded in your browser.
 
 Any PRs with fixes or improvements are very welcome!
 
