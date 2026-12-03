@@ -1,13 +1,6 @@
 ---
 dev_addr: "127.0.0.1:8001"
 edit_uri: "edit/develop/docs"
-<<<<<<< HEAD
-<<<<<<< HEAD
-site_dir: "netutils/static/netutils/docs"
-=======
->>>>>>> 20a715a (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
->>>>>>> 5953acd (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 site_name: "Netutils Documentation"
 site_url: "https://netutils.readthedocs.io/en/latest/"
 repo_url: "https://github.com/networktocode/netutils"
@@ -105,14 +98,7 @@ plugins:
         python:
           paths: ["."]
           options:
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             heading_level: 2
->>>>>>> 20a715a (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-            heading_level: 2
->>>>>>> 5953acd (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
             show_root_heading: true
 watch:
   - "README.md"

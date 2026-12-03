@@ -107,15 +107,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-<<<<<<< HEAD
-<<<<<<< HEAD
-        python-version: ["3.10", "3.14"]
-=======
         python-version: ["3.11", "3.14"]
->>>>>>> 20a715a (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
-=======
-        python-version: ["3.11", "3.14"]
->>>>>>> 5953acd (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
     env:
       INVOKE_NETUTILS_PYTHON_VER: "${{ matrix.python-version }}"
     steps:
