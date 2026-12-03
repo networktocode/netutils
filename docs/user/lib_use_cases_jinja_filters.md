@@ -104,6 +104,8 @@ When you run `jinja2_environment.py` the output will be:
 The version of 192.168.0.1/24 is IPv4.
 ```
 
+The attribute may be a dotted path, such as `network.network_address` on an interface, as long as every object along the path is an `ipaddress` address, interface or network. Attribute names that start with `_` are rejected with a `ValueError`, except `__int__` and `__str__`, so a template cannot use these filters to reach Python internals.
+
 ## regex Convenience Functions
 
 When adding the netutils functions to your Jinja2 environment, you also gain access to the built-in `re` python library using these Jinja2 filters.
@@ -172,6 +174,12 @@ ONLY ROUTERS:
 - NYC-RT02
 - SFO-RT01
 ```
+
+## Security Considerations
+
+If your application renders templates written by users who are less trusted than the application itself, render them in a [`SandboxedEnvironment`](https://jinja.palletsprojects.com/en/stable/sandbox/) rather than a plain `Environment`. The netutils filters are designed not to hand Python internals back to a sandboxed template, but the sandbox is what blocks unsafe attribute access in the rest of the template.
+
+Filters run on the host that renders the template. For that reason, `tcp_ping` is intentionally not provided as a Jinja2 filter: it would let a template author open TCP connections from the rendering host and probe the networks it can reach. It remains available as a Python function in `netutils.ping`.
 
 ## Netutils to Jinja2 Filters List
 

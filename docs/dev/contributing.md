@@ -67,6 +67,10 @@ When adding to any of these features, you must run the `development_scripts` fro
 
 To add a new function to the jinja2 filter, add a new entry to the `_JINJA2_FUNCTION_MAPPINGS` located in the `utils.py` file. When adding an entry, the key corresponds with the name to call the function and the value to the path to find the function.
 
+Jinja2 filters run on the host that renders the template, often with templates written by users who are less trusted than the application, including inside a sandboxed environment. A filter must not hand Python internals (classes, modules, functions, globals) back to the template, for example by resolving attribute names supplied by the template, and must not open connections from the rendering host to other hosts. Every filter is exercised with hostile input by `tests/unit/test_jinja_security.py`.
+
+Some public functions are intentionally not exposed as Jinja2 filters. They are marked with the `_jinja2_excluded` decorator from `utils.py`, which records the reason on the function, and a test fails if any of them is added to `_JINJA2_FUNCTION_MAPPINGS`. Do not add them back. For example, `tcp_ping` is excluded because it would let a template author open TCP connections from the rendering host and probe the networks it can reach. To intentionally exclude a new public function, decorate it with `@_jinja2_excluded(reason="<reason>")` instead of adding it to the mapping.
+
 
 Documentation is built using [mkdocs](https://www.mkdocs.org/). The [Docker based development environment](dev_environment.md#docker-development-environment) can be started by running `invoke docs` [http://localhost:8001](http://localhost:8001) that auto-refreshes when you make any changes to your local files.
 
