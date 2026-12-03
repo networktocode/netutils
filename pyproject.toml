@@ -3,17 +3,16 @@ name = "netutils"
 version = "1.19.4a0"
 description = "Common helper functions useful in network automation."
 authors = ["Network to Code, LLC <opensource@networktocode.com>"]
-license = "Apache-2.0"
+readme = "README.md"
 homepage = "https://netutils.readthedocs.io"
 repository = "https://github.com/networktocode/netutils"
 documentation = "https://netutils.readthedocs.io"
-readme = "README.md"
+license = "Apache-2.0"
 keywords = ["netutils", "network utils", "network utilities", "net-utils"]
 classifiers = [
     "Intended Audience :: Developers",
     "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -93,7 +92,7 @@ netutils = 'netutils.cli:main'
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [

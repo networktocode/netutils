@@ -12,8 +12,8 @@ This document is intended for library maintainers and outlines the steps to perf
 
 Choose your own adventure:
 
-- Patch release from `develop`? Jump [here](#all-releases-from-develop).
-- Minor release? Continue with [Minor Version Bumps](#minor-version-bumps) and then [All Releases from `develop`](#all-releases-from-develop).
+- Patch release from `develop`? Jump [here](#all-release-branches-branch-off-of-develop).
+- Minor release? Continue with [Minor Version Bumps](#minor-version-bumps) and then [All `release` branches branch off of `develop`](#all-release-branches-branch-off-of-develop).
 
 ## Minor Version Bumps
 
