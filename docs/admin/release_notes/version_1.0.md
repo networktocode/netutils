@@ -9,6 +9,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ## v1.0.0 - 2021-11
 =======
 ## [v1.0.0] - 2026-08-26
@@ -19,6 +20,9 @@
 =======
 ## [v1.0.0] - 2026-09-23
 >>>>>>> 7a88450 (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
+=======
+## [v1.0.0] - 2026-12-03
+>>>>>>> 20a715a (Cookie updated targeting develop by NetworkToCode Cookie Drift Manager Tool)
 
 ### Added
 

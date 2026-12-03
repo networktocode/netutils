@@ -1,0 +1,10 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    {
+      "description": "Supported Python versions are a deliberate project decision (pyproject constraint, classifiers, CI matrix, Dockerfile), so Renovate must not change them. Without this rule it rewrites the pyproject range to require only the newest Python.",
+      "matchDepNames": ["python"],
+      "enabled": false
+    }
+  ]
+}
