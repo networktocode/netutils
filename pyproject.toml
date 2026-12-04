@@ -58,7 +58,7 @@ invoke = "~3.0.3"
 toml = "^0.10.2"
 attrs = "^23.2.0"
 towncrier = "~25.8.0"
-ruff = "~0.16.2"
+ruff = ">=0.16.2,<0.18.0"
 Markdown = "*"
 
 [tool.poetry.group.docs.dependencies]
