@@ -13,6 +13,7 @@
         "project_python_base_version": "3.10",
         "project_with_config_settings": "no",
         "generate_docs": "yes",
+        "generate_code_reference": "no",
         "version": "1.15.1",
         "original_publish_year": "2021",
         "_drift_manager": {
