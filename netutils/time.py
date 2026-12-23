@@ -56,7 +56,8 @@ def uptime_string_to_seconds(uptime_string: str) -> int:
 
     uptime_dict: t.Dict[str, str] = {}
     for regex in compiled_regex_list:
-        match = regex.search(uptime_string)
+        # A pattern with only optional parts can match empty text, so skip empty matches.
+        match = next((found for found in regex.finditer(uptime_string) if found.group()), None)
 
         if match:
             uptime_dict = match.groupdict()

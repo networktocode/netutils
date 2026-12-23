@@ -1,1 +1,1 @@
-Fixed uptime_string_to_seconds dropping days from strings such as "5 days 03:04:05", ignoring seconds, and raising ValueError for strings without a minutes value, such as "1 week".
+Fixed uptime_string_to_seconds returning wrong values or errors for uptimes such as "5 days 03:04:05" and "1 week".
