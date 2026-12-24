@@ -408,13 +408,16 @@ TIME_MAPPINGS = (
 )
 
 UPTIME_REGEX_PATTERNS = [
+    # Clock format. It comes first because the next pattern would read "5 days 03:04:05" as just "5 days".
     (
-        r"((?P<years>\d+) year(s)?,\s+)?((?P<weeks>\d+) week(s)?,\s+)?"
-        r"((?P<days>\d+) day(s)?,\s+)?((?P<hours>\d+) "
-        r"hour(s)?,\s+)?((?P<minutes>\d+) minute(s)?)"
+        r"((?P<years>\d+) years?,?\s+)?((?P<weeks>\d+) weeks?,?\s+)?((?P<days>\d+) days?,?\s+)?"
+        r"((?P<hours>\d+)):((?P<minutes>\d+)):((?P<seconds>\d+))"
     ),
+    # Written-out format. Every unit is optional, so "1 week" and "2 hours, 50 seconds" also match.
     (
-        r"((?P<days>\d+) day(s)?,\s+)?" r"((?P<hours>\d+)):((?P<minutes>\d+)):((?P<seconds>\d+))"  # pylint: disable=implicit-str-concat
+        r"((?P<years>\d+) years?(,?\s+)?)?((?P<weeks>\d+) weeks?(,?\s+)?)?"
+        r"((?P<days>\d+) days?(,?\s+)?)?((?P<hours>\d+) hours?(,?\s+)?)?"
+        r"((?P<minutes>\d+) minutes?(,?\s+)?)?((?P<seconds>\d+) seconds?)?"
     ),
     (
         r"(((?P<years>\d+)y)?(?P<weeks>\d+)w)?((?P<days>\d+)d)?((?P<hours>\d+)h)?"

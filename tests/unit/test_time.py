@@ -50,6 +50,14 @@ UPTIME_TO_SECONDS = [
     {"sent": "3d02h", "received": 266400},
     {"sent": "5h10m", "received": 18600},
     {"sent": "10m", "received": 600},
+    {"sent": "1 week", "received": 604800},
+    {"sent": "1 day", "received": 86400},
+    {"sent": "2 weeks, 3 days", "received": 1468800},
+    {"sent": "2 hours, 50 seconds", "received": 7250},
+    {"sent": "1 week, 1 day, 2 hours, 1 minute, 30 seconds", "received": 698490},
+    {"sent": "5 days 03:04:05", "received": 443045},
+    {"sent": "1 week, 2 days, 03:00:00", "received": 788400},
+    {"sent": "1 week 2 days 3 minutes", "received": 777780},
 ]
 
 
@@ -61,6 +69,12 @@ def test_uptime_seconds_to_string(data):
 @pytest.mark.parametrize("data", UPTIME_TO_SECONDS)
 def test_uptime_string_to_seconds(data):
     assert uptime_string_to_seconds(data["sent"]) == data["received"]
+
+
+@pytest.mark.parametrize("data", UPTIME_TO_STRING)
+def test_uptime_string_round_trip(data):
+    # Seconds turned into text and read back must give the same seconds.
+    assert uptime_string_to_seconds(uptime_seconds_to_string(data["sent"])) == data["sent"]
 
 
 @pytest.mark.parametrize("data", ["thisismytime", "", "123", "1mo", "1h 5m", "up for 2w1d"])
