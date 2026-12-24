@@ -56,7 +56,9 @@ def uptime_string_to_seconds(uptime_string: str) -> int:
 
     uptime_dict: t.Dict[str, str] = {}
     for regex in compiled_regex_list:
-        # A pattern with only optional parts can match empty text, so skip empty matches.
+        # Every part of the "3 days, 2 hours" pattern is optional. On "3d02h" it finds nothing,
+        # but re still returns a match, with the text "". Skip that match and try the next
+        # pattern. Without this, "3d02h" would give 0 seconds instead of 266400.
         match = next((found for found in regex.finditer(uptime_string) if found.group()), None)
 
         if match:

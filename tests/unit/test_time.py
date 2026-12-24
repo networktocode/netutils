@@ -73,6 +73,7 @@ def test_uptime_string_to_seconds(data):
 
 @pytest.mark.parametrize("data", UPTIME_TO_STRING)
 def test_uptime_string_round_trip(data):
+    # Seconds turned into text and read back must give the same seconds.
     assert uptime_string_to_seconds(uptime_seconds_to_string(data["sent"])) == data["sent"]
 
 

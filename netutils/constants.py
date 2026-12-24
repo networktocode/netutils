@@ -408,12 +408,12 @@ TIME_MAPPINGS = (
 )
 
 UPTIME_REGEX_PATTERNS = [
-    # Longest format first: "5 days 03:04:05" must not be read as just "5 days".
+    # Clock format. It comes first because the next pattern would read "5 days 03:04:05" as just "5 days".
     (
         r"((?P<years>\d+) years?,?\s+)?((?P<weeks>\d+) weeks?,?\s+)?((?P<days>\d+) days?,?\s+)?"
         r"((?P<hours>\d+)):((?P<minutes>\d+)):((?P<seconds>\d+))"
     ),
-    # Every unit is optional, so "1 week" and "2 hours, 50 seconds" also match.
+    # Written-out format. Every unit is optional, so "1 week" and "2 hours, 50 seconds" also match.
     (
         r"((?P<years>\d+) years?(,?\s+)?)?((?P<weeks>\d+) weeks?(,?\s+)?)?"
         r"((?P<days>\d+) days?(,?\s+)?)?((?P<hours>\d+) hours?(,?\s+)?)?"
