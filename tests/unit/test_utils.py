@@ -88,6 +88,12 @@ def test_jinja2_template():
     assert result == "192.168.0.0 + 200 = 192.168.0.200"
 
 
+def test_jinja2_get_oui_uppercase_mac():
+    env = Environment(autoescape=select_autoescape())
+    env.filters.update(jinja2_convenience_function())
+    assert env.from_string("{{ address | get_oui }}").render(address="CC:79:D7:DD:EE:FF") == "Cisco Systems, Inc"
+
+
 @pytest.mark.parametrize("filter_name,function_object", sorted(jinja2_convenience_function().items()))
 def test_jinja2_filter_is_not_excluded(filter_name, function_object):
     reason = getattr(function_object, "_jinja2_excluded_reason", None)
