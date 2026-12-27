@@ -163,7 +163,7 @@ def get_oui(mac: str) -> str:
     from netutils.data_files.oui_mappings import OUI_MAPPINGS  # pylint: disable=import-outside-toplevel
 
     normalized_mac_prefix = mac_normalize(mac)[0:6]
-    oui_company = OUI_MAPPINGS.get(normalized_mac_prefix)
+    oui_company = OUI_MAPPINGS.get(normalized_mac_prefix.lower())
 
     if not oui_company:
         raise ValueError(f"There was no matching entry in OUI_MAPPINGS for {normalized_mac_prefix}.")
