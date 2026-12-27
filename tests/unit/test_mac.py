@@ -166,6 +166,10 @@ OUI = [
     {"sent": {"mac": "98e8facc87af"}, "received": "Nintendo Co.,Ltd"},
     {"sent": {"mac": "4c:24:98:68:77:ff"}, "received": "Texas Instruments"},
     {"sent": {"mac": "c8-aa-cc-33-54-67"}, "received": "Private"},
+    {"sent": {"mac": "CC:79:D7:DD:EE:FF"}, "received": "Cisco Systems, Inc"},
+    {"sent": {"mac": "cC79.D7dD.eEfF"}, "received": "Cisco Systems, Inc"},
+    {"sent": {"mac": "CC79-D7DD-EEFF"}, "received": "Cisco Systems, Inc"},
+    {"sent": {"mac": "CC79D7DDEEFF"}, "received": "Cisco Systems, Inc"},
 ]
 
 
