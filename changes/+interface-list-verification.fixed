@@ -1,0 +1,1 @@
+Fixed interface list verification to accept recognized names and report only unmatched interfaces.
