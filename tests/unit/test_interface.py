@@ -37,6 +37,15 @@ CANONICAL_INTERFACE_NAME = [
 ]
 
 CANONICAL_INTERFACE_NAME_LIST = [
+    {"sent": {"interfaces": [], "verify": True}, "received": []},
+    {
+        "sent": {
+            "interfaces": ["Gi1", "GigabitEthernet2", "Custom3"],
+            "addl_name_map": {"Custom": "Ethernet"},
+            "verify": True,
+        },
+        "received": ["GigabitEthernet1", "GigabitEthernet2", "Ethernet3"],
+    },
     {
         "sent": {"interfaces": ["GigabitEthernet1/0/1", "GigabitEthernet1/0/2"]},
         "received": ["GigabitEthernet1/0/1", "GigabitEthernet1/0/2"],
@@ -333,6 +342,15 @@ BAD_INTERFACE_NAMES = [
 ]
 
 ABBREVIATED_INTERFACE_NAME_LIST = [
+    {"sent": {"interfaces": [], "verify": True}, "received": []},
+    {
+        "sent": {
+            "interfaces": ["Gi1", "GigabitEthernet2", "Custom3"],
+            "addl_reverse_map": {"Custom": "Cu"},
+            "verify": True,
+        },
+        "received": ["Gi1", "Gi2", "Cu3"],
+    },
     {
         "sent": {"interfaces": ["Gi1/0/1", "Gi1/0/2"]},
         "received": ["Gi1/0/1", "Gi1/0/2"],
@@ -564,10 +582,12 @@ def test_canonical_interface_name_list(data):
     assert interface.canonical_interface_name_list(**data["sent"]) == data["received"]
 
 
-def test_canonical_interface_name_list_failure():
-    with pytest.raises(ValueError, match=r"Verify interface on and no match found for [^,]*, [^ ]*"):
-        data = {"interfaces": ["SuperFastEth1/0/1", "SuperFastEth1/0/2"], "verify": True}
-        interface.canonical_interface_name_list(**data)
+@pytest.mark.parametrize(
+    "convert", [interface.canonical_interface_name_list, interface.abbreviated_interface_name_list]
+)
+def test_interface_name_list_verification_failure(convert):
+    with pytest.raises(ValueError, match=r"no match found for Unknown1, Unknown2$"):
+        convert(["Gi1", "Unknown1", "GigabitEthernet2", "Unknown2"], verify=True)
 
 
 def test_canonical_interface_name_list_order_failure():
@@ -579,12 +599,6 @@ def test_canonical_interface_name_list_order_failure():
 @pytest.mark.parametrize("data", ABBREVIATED_INTERFACE_NAME_LIST)
 def test_abbreviated_interface_name_list(data):
     assert interface.abbreviated_interface_name_list(**data["sent"]) == data["received"]
-
-
-def test_abbreviated_interface_name_list_failure():
-    with pytest.raises(ValueError, match=r"Verify interface on and no match found for [^,]*, [^ ]*"):
-        data = {"interfaces": ["SuperFastEth1/0/1", "SuperFastEth1/0/2"], "verify": True}
-        interface.canonical_interface_name_list(**data)
 
 
 def test_abbreviated_interface_name_list_order_failure():

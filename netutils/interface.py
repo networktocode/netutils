@@ -174,8 +174,6 @@ def canonical_interface_name_list(
         ['GigabitEthernet1/0/1', 'Port-channel40', 'Loopback10']
         >>>
     """
-    name_map = {}
-    name_map.update(BASE_INTERFACES)
     canonical_interface_list = []
     no_match_list = []
 
@@ -186,11 +184,14 @@ def canonical_interface_name_list(
         _check_order_option_exists(order)
 
     for interface in interfaces:
-        canonical_interface_list.append(canonical_interface_name(interface, addl_name_map=addl_name_map))
-        if interface == canonical_interface_name(interface):
+        try:
+            name = canonical_interface_name(interface, addl_name_map=addl_name_map, verify=verify)
+        except ValueError:
             no_match_list.append(interface)
+        else:
+            canonical_interface_list.append(name)
 
-    if verify:
+    if no_match_list:
         no_match_string = ", ".join(no_match_list)
         raise ValueError(f"Verify interface on and no match found for {no_match_string}")
 
@@ -527,7 +528,7 @@ def abbreviated_interface_name_list(  # pylint: disable=R0913,R0914,R0917
             abbreviated_interface_list.append(interface)
             no_match_list.append(interface)
 
-    if verify:
+    if verify and no_match_list:
         no_match_string = ", ".join(no_match_list)
         raise ValueError(f"Verify interface on and no match found for {no_match_string}")
 
