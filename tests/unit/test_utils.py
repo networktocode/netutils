@@ -1,14 +1,14 @@
 """Test for the library utilities."""
 
-import os
-from glob import glob
 from importlib import import_module
 from inspect import getmembers, isfunction
+from pathlib import Path
 
 import pytest
 from jinja2 import Environment, select_autoescape
 from jinja2.loaders import FileSystemLoader
 
+import netutils
 from netutils.ping import tcp_ping
 from netutils.utils import _JINJA2_FUNCTION_MAPPINGS, _jinja2_excluded, jinja2_convenience_function
 
@@ -42,7 +42,8 @@ def get_jinja2_function_names():
         list: List of function names form python files.
     """
     function_names = []
-    python_files = [y[9:-3] for x in os.walk("netutils/") for y in glob(os.path.join(x[0], "*.py"))]
+    root = Path(netutils.__file__).parent
+    python_files = (path.relative_to(root).with_suffix("").as_posix() for path in root.rglob("*.py"))
     filtered_python_files = [file.replace("/", ".") for file in python_files if file not in _EXCLUDED_FILES]
 
     for file in filtered_python_files:
