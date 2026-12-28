@@ -15,6 +15,9 @@ SPLIT_INTERFACE = [
     {"sent": {"interface": "VLAN101"}, "received": ("VLAN", "101")},
     {"sent": {"interface": "Port-channel40"}, "received": ("Port-channel", "40")},
     {"sent": {"interface": "Gi1/0/3.100"}, "received": ("Gi", "1/0/3.100")},
+    {"sent": {"interface": "MgmtEth0/RP0/CPU0/0"}, "received": ("MgmtEth", "0/RP0/CPU0/0")},
+    {"sent": {"interface": "MgmtEth 0/RSP1/CPU0/0"}, "received": ("MgmtEth", "0/RSP1/CPU0/0")},
+    {"sent": {"interface": "100GE1/0/1"}, "received": ("100GE", "1/0/1")},
 ]
 
 CANONICAL_INTERFACE_NAME = [
@@ -546,6 +549,14 @@ INTERFACE_RANGE_COMPRESS = [
 @pytest.mark.parametrize("data", SPLIT_INTERFACE)
 def test_split_interface(data):
     assert interface.split_interface(**data["sent"]) == data["received"]
+
+
+def test_iosxr_management_interface_round_trip():
+    """Keep the entire rack/slot/CPU/port path when using platform-specific names."""
+    short = "Mg0/RP0/CPU0/0"
+    long_name = interface.canonical_interface_name(short, addl_name_map={"Mg": "MgmtEth"}, verify=True)
+    assert long_name == "MgmtEth0/RP0/CPU0/0"
+    assert interface.abbreviated_interface_name(long_name, addl_reverse_map={"MgmtEth": "Mg"}, verify=True) == short
 
 
 @pytest.mark.parametrize("data", CANONICAL_INTERFACE_NAME)
