@@ -74,13 +74,13 @@ def interface_range_expansion(interface_pattern: str) -> t.List[str]:
 
 
 def split_interface(interface: str) -> t.Tuple[str, str]:
-    """Split an interface name based on first digit, slash, or space match.
+    """Split an interface name into its type and port identifier.
 
     Args:
         interface: The interface you are attempting to split.
 
     Returns:
-        The split between the name of the interface the value.
+        The interface type and the complete port identifier.
 
     Examples:
         >>> from netutils.interface import split_interface
@@ -88,9 +88,14 @@ def split_interface(interface: str) -> t.Tuple[str, str]:
         ('GigabitEthernet', '1/0/1')
         >>> split_interface("Eth1")
         ('Eth', '1')
+        >>> split_interface("MgmtEth0/RP0/CPU0/0")
+        ('MgmtEth', '0/RP0/CPU0/0')
         >>>
     """
-    head = interface.rstrip(r"/\0123456789.: ")
+    # IOS XR paths can contain letters after the rack number, e.g. 0/RP0/CPU0/0.
+    slash = interface.find("/")
+    prefix = interface[:slash] if slash > 0 and interface[slash - 1].isdigit() else interface
+    head = prefix.rstrip(r"/\0123456789.: ")
     tail = interface[len(head) :].lstrip()  # noqa: E203
     return (head, tail)
 
