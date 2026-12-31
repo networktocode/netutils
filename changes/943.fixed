@@ -1,0 +1,1 @@
+Fixed `vlanconfig_to_list` silently dropping VLANs from a reversed range and returning duplicate VLAN IDs for overlapping ranges.
