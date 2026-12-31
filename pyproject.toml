@@ -87,9 +87,6 @@ mkdocstrings-python = "1.13.0"
 griffe = "1.1.1"
 mkdocs-python-classy = "0.1.3"
 
-[tool.poetry.scripts]
-netutils = 'netutils.cli:main'
-
 [tool.ruff]
 line-length = 120
 target-version = "py311"
