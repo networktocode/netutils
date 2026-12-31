@@ -132,10 +132,11 @@ def vlanconfig_to_list(vlan_config: str) -> t.List[int]:
     vlan_ranges = re.findall(r"\d+-\d+", vlan_config)
     for v_range in vlan_ranges:
         first, second = v_range.split("-")
-        # Add one to first to prevent duplicates that already exist within vlans
-        vlans.extend(list(range(*[int(first) + 1, int(second)])))
+        if int(first) > int(second):
+            raise ValueError(f"Invalid VLAN range `{v_range}`, the start is greater than the end.")
+        vlans.extend(range(int(first), int(second) + 1))
 
-    vlans = sorted(vlans)
+    vlans = sorted(set(vlans))
     if vlans[-1] > 4094:
         raise ValueError(f"Valid VLAN range is 1-4094, found {vlans[-1]}")
     return vlans

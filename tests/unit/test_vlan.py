@@ -44,6 +44,15 @@ def test_to_list_success(_file, get_text_data, get_json_data):
     assert vlan.vlanconfig_to_list(sent_data) == received_data
 
 
+def test_to_list_overlapping_ranges_are_not_repeated():
+    assert vlan.vlanconfig_to_list("1-3,2-4,3-3") == [1, 2, 3, 4]
+
+
+def test_to_list_reversed_range():
+    with pytest.raises(ValueError, match="start is greater than the end"):
+        vlan.vlanconfig_to_list("switchport trunk allowed vlan 10-7")
+
+
 def test_to_list_failure():
     with pytest.raises(ValueError, match=r"Valid VLAN range*"):
         vlan.vlanconfig_to_list("switchport trunk allowed vlan 1025,1069-1072,4099")
