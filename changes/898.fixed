@@ -1,0 +1,1 @@
+Fixed installation of a broken netutils CLI script by removing the unused `[tool.poetry.scripts]` entry from `pyproject.toml`.
