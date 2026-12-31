@@ -1,5 +1,6 @@
 """Basic tests that do not require Netutils."""
 
+import importlib.util
 import os
 import re
 import unittest
@@ -27,3 +28,25 @@ class TestDocsReleaseNotes(unittest.TestCase):
             version_str = f"version_{major}.{minor}.md"
             if version_str not in release_notes_files:
                 self.fail(f"Release note file for version {version_str} not found in release notes folder.")
+
+
+class TestPoetryScripts(unittest.TestCase):
+    """Test that configured script entry points in pyproject.toml are valid."""
+
+    def test_script_entrypoints_importable(self):
+        """Verify that any script entry point declared in pyproject.toml resolves to an existing module."""
+        parent_path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+        poetry_path = os.path.join(parent_path, "pyproject.toml")
+        pyproject = toml.load(poetry_path)
+
+        scripts = {}
+        scripts.update(pyproject.get("project", {}).get("scripts", {}))
+        scripts.update(pyproject.get("tool", {}).get("poetry", {}).get("scripts", {}))
+
+        for script_name, target in scripts.items():
+            target_str = target.get("reference", "") if isinstance(target, dict) else target
+            module_name = target_str.split(":", maxsplit=1)[0]
+            self.assertIsNotNone(
+                importlib.util.find_spec(module_name),
+                f"Script entry point '{script_name}' references missing module '{module_name}'.",
+            )
